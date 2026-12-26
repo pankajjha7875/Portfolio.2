@@ -1,5 +1,5 @@
 import { usePortfolio } from "../context/PortfolioContext.jsx";
-import { useScrollReveal } from "../hooks/useScrollReveal.js";
+import profilePhoto from "../assets/pankaj-jha.jpeg";
 
 function MetricChip({ value, label }) {
   return (
@@ -14,30 +14,31 @@ export default function Hero() {
   const { portfolio, apiStatus } = usePortfolio();
   const { profile } = portfolio;
 
-  const contentReveal = useScrollReveal();
-  const visualReveal = useScrollReveal();
-
   return (
     <section id="hero" className="hero section">
       <div className="container hero__grid">
-        <div
-          ref={visualReveal.ref}
-          className={`hero__visual reveal ${visualReveal.revealed ? "revealed" : ""}`}
-        >
+        <div className="hero__visual">
           <div className="intro-card card-surface">
             <div className="intro-card__topbar">
               <span className="intro-card__label">
                 <span className="status-dot" />
-                INTRO // DEVELOPER PROFILE
+                DEVELOPER PROFILE
               </span>
               <span className="intro-card__tag">MERN</span>
             </div>
 
             <div className="intro-card__frame">
               <img
-                src={profile.imageUrl}
+                src={profile.imageUrl || profilePhoto}
                 alt={`${profile.name} — ${profile.title}`}
                 className="intro-card__img"
+                loading="eager"
+                decoding="async"
+                onError={(e) => {
+                  if (e.currentTarget.src !== profilePhoto) {
+                    e.currentTarget.src = profilePhoto;
+                  }
+                }}
               />
               <div className="intro-card__overlay" />
 
@@ -66,10 +67,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div
-          ref={contentReveal.ref}
-          className={`hero__content reveal ${contentReveal.revealed ? "revealed" : ""}`}
-        >
+        <div className="hero__content">
           <div className="status-row">
             <div className="status-pill">
               <span className="status-dot" />

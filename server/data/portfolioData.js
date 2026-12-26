@@ -4,7 +4,7 @@ export const portfolioData = {
     title: "Full-Stack MERN Developer",
     education: "BCA 2nd Year Student",
     location: "India",
-    imageUrl: "/assets/WhatsApp%20Image%202026-12-25%20at%204.42.38%20PM.jpeg",
+    imageUrl: "/assets/pankaj-jha.jpeg",
     summary:
       "I am Pankaj Jha, a BCA 2nd Year student building end-to-end web applications across the MERN Stack (MongoDB, Express.js, React, Node.js) and server-rendered EJS architectures.",
     highlights: [

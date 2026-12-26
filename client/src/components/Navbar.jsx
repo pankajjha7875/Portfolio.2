@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import profilePhoto from "../assets/pankaj-jha.jpeg";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -17,11 +18,15 @@ export default function Navbar() {
     <header className={`navbar ${scrolled ? "scrolled" : ""}`}>
       <div className="navbar__inner">
         <a href="#hero" className="brand" aria-label="Pankaj Jha Home">
-          <span className="brand__badge" aria-hidden="true">
-            PJ
-          </span>
+          <img
+            src={profilePhoto}
+            alt="Pankaj Jha"
+            className="brand__badge brand__avatar"
+            width="34"
+            height="34"
+          />
           <span>
-            PANKAJ<span className="accent-blue">.DEV</span>
+            PANKAJ<span className="accent-blue"></span>
           </span>
         </a>
 

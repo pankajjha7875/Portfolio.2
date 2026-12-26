@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
+import profilePhoto from "../assets/pankaj-jha.jpeg";
 
 const FALLBACK_PORTFOLIO = {
   profile: {
@@ -6,7 +7,7 @@ const FALLBACK_PORTFOLIO = {
     title: "Full-Stack MERN Developer",
     education: "BCA 2nd Year Student",
     location: "India",
-    imageUrl: "/assets/WhatsApp%20Image%202026-12-25%20at%204.42.38%20PM.jpeg",
+    imageUrl: profilePhoto,
     summary:
       "I am Pankaj Jha, a BCA 2nd Year student building end-to-end web applications across the MERN Stack (MongoDB, Express.js, React, Node.js) and server-rendered EJS architectures.",
     highlights: [
@@ -183,7 +184,13 @@ export function PortfolioProvider({ children }) {
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        setPortfolio(data);
+        setPortfolio({
+          ...data,
+          profile: {
+            ...data.profile,
+            imageUrl: profilePhoto
+          }
+        });
         setApiStatus("connected");
       } catch (err) {
         if (err.name !== "AbortError") {
